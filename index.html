@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio - Aspiring Engineer</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // Lucide Icons as inline SVG components
+        const Sun = () => (
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2"></path>
+                <path d="M12 20v2"></path>
+                <path d="m4.93 4.93 1.41 1.41"></path>
+                <path d="m17.66 17.66 1.41 1.41"></path>
+                <path d="M2 12h2"></path>
+                <path d="M20 12h2"></path>
+                <path d="m6.34 17.66-1.41 1.41"></path>
+                <path d="m19.07 4.93-1.41 1.41"></path>
+            </svg>
+        );
+
+        const Cloud = ({ className }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
+            </svg>
+        );
+
+        const Sparkles = ({ className }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+                <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path>
+            </svg>
+        );
+
+        const Code = ({ className }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+        );
+
+        const Brain = ({ className }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+                <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"></path>
+                <path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"></path>
+            </svg>
+        );
+
+        const Database = ({ className }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"></path>
+            </svg>
+        );
+
+        const BarChart3 = ({ className }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+                <path d="M3 3v18h18"></path>
+                <path d="M18 17V9"></path>
+                <path d="M13 17V5"></path>
+                <path d="M8 17v-3"></path>
+            </svg>
+        );
+
+        const ArrowLeft = ({ className }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+                <path d="m12 19-7-7 7-7"></path>
+                <path d="M19 12H5"></path>
+            </svg>
+        );
+
+        const Github = ({ className }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                <path d="M9 18c-4.51 2-5-2-7-2"></path>
+            </svg>
+        );
+
+        function PortfolioLanding() {
+            const [isWaving, setIsWaving] = useState(true);
+            const [showContent, setShowContent] = useState(false);
+            const [showProjects, setShowProjects] = useState(false);
+
+            useEffect(() => {
+                const waveTimer = setTimeout(() => setIsWaving(false), 3000);
+                const contentTimer = setTimeout(() => setShowContent(true), 1500);
+                return () => {
+                    clearTimeout(waveTimer);
+                    clearTimeout(contentTimer);
+                };
+            }, []);
+
+            const projects = [
+                {
+                    title: "Obesity Prediction Using Machine Learning",
+                    category: "Machine Learning",
+                    description: "Developed machine learning models to predict obesity levels based on lifestyle and dietary factors. Implemented and compared multiple algorithms to achieve optimal prediction accuracy.",
+                    tech: ["Python", "Scikit-learn", "Pandas", "NumPy"],
+                    icon: <Brain className="w-6 h-6" />,
+                    color: "from-purple-500 to-pink-500",
+                    link: "https://colab.research.google.com/drive/1oD0b1C7bjVjC7HippiojAUqcYVgiGQLu?usp=sharing",
+                    hasDemo: true
+                },
+                {
+                    title: "LangGraph-Inspired Backend Agent Workflow Engine",
+                    category: "Web Development",
+                    description: "Built a FastAPI-based backend workflow engine inspired by LangGraph architecture. Implements agent-based task orchestration with modular and scalable design patterns.",
+                    tech: ["FastAPI", "Python", "LangGraph", "REST API"],
+                    icon: <Code className="w-6 h-6" />,
+                    color: "from-blue-500 to-cyan-500",
+                    link: "https://github.com/satya102304/TREDENCE-ASN",
+                    hasDemo: false
+                },
+                {
+                    title: "Bug-Buster: Automated Code Debugging Tool",
+                    category: "AI & Development",
+                    description: "AI-powered code debugging tool using PaLM's ChatBison-001 model. Automatically identifies, analyzes, and suggests fixes for code bugs with natural language explanations.",
+                    tech: ["Python", "PaLM API", "ChatBison-001", "NLP"],
+                    icon: <Brain className="w-6 h-6" />,
+                    color: "from-green-500 to-teal-500",
+                    link: "https://github.com/Fantasy-decrypt1803/Automated-Code-Debugging-Tool",
+                    hasDemo: false
+                },
+                {
+                    title: "Quiz Application Using Java",
+                    category: "Software Development",
+                    description: "Interactive quiz application built with Java featuring multiple-choice questions, score tracking, and user-friendly interface. Demonstrates OOP principles and GUI development.",
+                    tech: ["Java", "Swing", "OOP", "GUI"],
+                    icon: <Code className="w-6 h-6" />,
+                    color: "from-orange-500 to-red-500",
+                    link: "https://github.com/satya102304/Quiz-application-using-java",
+                    hasDemo: false
+                },
+                {
+                    title: "Superstore Sales Prediction",
+                    category: "Data Analytics",
+                    description: "Data cleaning and preprocessing using R, with Python ML techniques for sales prediction. Analyzed 2019 dataset to predict 2020 trends, identifying Cash on Delivery as the most used payment mode.",
+                    tech: ["R", "Python", "Machine Learning", "Data Analytics"],
+                    icon: <BarChart3 className="w-6 h-6" />,
+                    color: "from-indigo-500 to-purple-500",
+                    link: null,
+                    hasDemo: false
+                },
+                {
+                    title: "IoT-Based E-Shoe for Visually Impaired",
+                    category: "IoT & Hardware",
+                    description: "Smart shoe detecting topography, obstacles, and water. Provides in-ear instructions via Bluetooth and GPS tracking with location alerts sent through Telegram on double tap.",
+                    tech: ["IoT", "Arduino", "GPS", "Bluetooth", "Telegram API"],
+                    icon: <Database className="w-6 h-6" />,
+                    color: "from-pink-500 to-rose-500",
+                    link: null,
+                    hasDemo: false
+                }
+            ];
+
+            return (
+                <div className="min-h-screen bg-gradient-to-b from-sky-300 via-sky-200 to-green-200 overflow-hidden relative">
+                    <div className="absolute top-10 left-20 animate-float">
+                        <Cloud className="w-16 h-16 text-white opacity-80" />
+                    </div>
+                    <div className="absolute top-32 right-32 animate-float-delayed">
+                        <Cloud className="w-20 h-20 text-white opacity-70" />
+                    </div>
+                    <div className="absolute top-20 right-1/4 animate-pulse">
+                        <Sun className="w-12 h-12 text-yellow-300" />
+                    </div>
+
+                    {!showProjects ? (
+                        <div className="relative z-10 flex flex-col items-center justify-center min-h-screen px-4">
+                            <div className="mb-8 relative">
+                                <div className={`transition-transform duration-500 ${showContent ? 'scale-100' : 'scale-0'}`}>
+                                    <svg width="200" height="280" viewBox="0 0 200 280" className="drop-shadow-2xl">
+                                        <ellipse cx="100" cy="200" rx="40" ry="60" fill="#ff6b9d" />
+                                        <circle cx="100" cy="100" r="50" fill="#ffd4a3" />
+                                        <path d="M 60 80 Q 50 50 60 40 Q 80 30 100 35 Q 120 30 140 40 Q 150 50 140 80 Z" fill="#4a3728" />
+                                        <circle cx="70" cy="65" r="15" fill="#4a3728" />
+                                        <circle cx="130" cy="65" r="15" fill="#4a3728" />
+                                        <circle cx="85" cy="95" r="5" fill="#2c1810" />
+                                        <circle cx="115" cy="95" r="5" fill="#2c1810" />
+                                        <circle cx="87" cy="93" r="2" fill="white" />
+                                        <circle cx="117" cy="93" r="2" fill="white" />
+                                        <path d="M 85 110 Q 100 120 115 110" stroke="#2c1810" strokeWidth="2" fill="none" strokeLinecap="round" />
+                                        <circle cx="70" cy="105" r="8" fill="#ffb6c1" opacity="0.6" />
+                                        <circle cx="130" cy="105" r="8" fill="#ffb6c1" opacity="0.6" />
+                                        <ellipse cx="60" cy="180" rx="15" ry="40" fill="#ffd4a3" transform="rotate(-20 60 180)" />
+                                        <ellipse cx="140" cy="180" rx="15" ry="40" fill="#ffd4a3" transform="rotate(20 140 180)" />
+                                        <g className={isWaving ? 'animate-wave' : ''}>
+                                            <circle cx="140" cy="140" r="12" fill="#ffd4a3" />
+                                            <rect x="135" y="130" width="4" height="15" fill="#ffd4a3" rx="2" transform="rotate(-10 137 137)" />
+                                            <rect x="140" y="128" width="4" height="17" fill="#ffd4a3" rx="2" />
+                                            <rect x="145" y="130" width="4" height="15" fill="#ffd4a3" rx="2" transform="rotate(10 147 137)" />
+                                        </g>
+                                        <rect x="80" y="250" width="15" height="25" fill="#ffd4a3" rx="3" />
+                                        <rect x="105" y="250" width="15" height="25" fill="#ffd4a3" rx="3" />
+                                        <ellipse cx="87" cy="273" rx="12" ry="6" fill="#333" />
+                                        <ellipse cx="112" cy="273" rx="12" ry="6" fill="#333" />
+                                    </svg>
+                                </div>
+
+                                <Sparkles className="absolute -top-2 -left-2 w-6 h-6 text-yellow-400 animate-ping" />
+                                <Sparkles className="absolute top-10 -right-4 w-5 h-5 text-pink-400 animate-pulse" />
+                            </div>
+
+                            <div className={`text-center transition-all duration-700 ${showContent ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+                                <h1 className="text-5xl md:text-6xl font-bold text-gray-800 mb-4 animate-fade-in">
+                                    Welcome! 👋
+                                </h1>
+                                <p className="text-xl md:text-2xl text-gray-700 mb-2">
+                                    I'm an Aspiring Engineer
+                                </p>
+                                <p className="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
+                                    Interested in Web Development, Machine Learning, AI & Data Science/Analytics
+                                </p>
+
+                                <div className="flex flex-wrap gap-4 justify-center mb-8">
+                                    <div className="bg-white/80 backdrop-blur px-6 py-3 rounded-full shadow-lg hover:shadow-xl transition-all hover:scale-105 flex items-center gap-2">
+                                        <Code className="w-5 h-5 text-blue-600" />
+                                        <span className="font-semibold text-gray-800">Web Dev</span>
+                                    </div>
+                                    <div className="bg-white/80 backdrop-blur px-6 py-3 rounded-full shadow-lg hover:shadow-xl transition-all hover:scale-105 flex items-center gap-2">
+                                        <Brain className="w-5 h-5 text-purple-600" />
+                                        <span className="font-semibold text-gray-800">ML & AI</span>
+                                    </div>
+                                    <div className="bg-white/80 backdrop-blur px-6 py-3 rounded-full shadow-lg hover:shadow-xl transition-all hover:scale-105 flex items-center gap-2">
+                                        <Database className="w-5 h-5 text-green-600" />
+                                        <span className="font-semibold text-gray-800">Data Science</span>
+                                    </div>
+                                    <div className="bg-white/80 backdrop-blur px-6 py-3 rounded-full shadow-lg hover:shadow-xl transition-all hover:scale-105 flex items-center gap-2">
+                                        <BarChart3 className="w-5 h-5 text-orange-600" />
+                                        <span className="font-semibold text-gray-800">Analytics</span>
+                                    </div>
+                                </div>
+
+                                <button 
+                                    onClick={() => setShowProjects(true)}
+                                    className="bg-gradient-to-r from-pink-500 to-purple-600 text-white px-8 py-3 rounded-full font-semibold text-lg shadow-lg hover:shadow-xl transition-all hover:scale-105 active:scale-95"
+                                >
+                                    View My Work
+                                </button>
+                            </div>
+                        </div>
+                    ) : (
+                        <div className="relative z-10 min-h-screen px-4 py-12">
+                            <div className="max-w-6xl mx-auto">
+                                <button
+                                    onClick={() => setShowProjects(false)}
+                                    className="mb-8 flex items-center gap-2 bg-white/80 backdrop-blur px-6 py-3 rounded-full shadow-lg hover:shadow-xl transition-all hover:scale-105"
+                                >
+                                    <ArrowLeft className="w-5 h-5" />
+                                    <span className="font-semibold">Back to Home</span>
+                                </button>
+
+                                <div className="text-center mb-12">
+                                    <h2 className="text-4xl md:text-5xl font-bold text-gray-800 mb-4">
+                                        My Projects
+                                    </h2>
+                                    <p className="text-lg text-gray-700">
+                                        Here are some of my recent works across different domains
+                                    </p>
+                                </div>
+
+                                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                    {projects.map((project, index) => (
+                                        <div
+                                            key={index}
+                                            className="bg-white/90 backdrop-blur rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 overflow-hidden"
+                                        >
+                                            <div className={`bg-gradient-to-r ${project.color} p-6 text-white`}>
+                                                <div className="flex items-center justify-between mb-3">
+                                                    {project.icon}
+                                                    <span className="text-xs font-semibold bg-white/20 px-3 py-1 rounded-full">
+                                                        {project.category}
+                                                    </span>
+                                                </div>
+                                                <h3 className="text-xl font-bold mb-2">{project.title}</h3>
+                                            </div>
+
+                                            <div className="p-6">
+                                                <p className="text-gray-700 mb-4 text-sm leading-relaxed">
+                                                    {project.description}
+                                                </p>
+
+                                                <div className="flex flex-wrap gap-2 mb-4">
+                                                    {project.tech.map((tech, i) => (
+                                                        <span
+                                                            key={i}
+                                                            className="text-xs bg-gray-100 text-gray-700 px-3 py-1 rounded-full font-medium"
+                                                        >
+                                                            {tech}
+                                                        </span>
+                                                    ))}
+                                                </div>
+
+                                                <div className="flex gap-3">
+                                                    {project.link && (
+                                                        <a 
+                                                            href={project.link}
+                                                            target="_blank"
+                                                            rel="noopener noreferrer"
+                                                            className="flex-1 flex items-center justify-center gap-2 bg-gray-800 text-white px-4 py-2 rounded-lg hover:bg-gray-700 transition-colors text-sm font-medium"
+                                                        >
+                                                            <Github className="w-4 h-4" />
+                                                            {project.hasDemo ? 'View' : 'Code'}
+                                                        </a>
+                                                    )}
+                                                    {!project.link && (
+                                                        <div className="flex-1 flex items-center justify-center gap-2 bg-gray-300 text-gray-500 px-4 py-2 rounded-lg text-sm font-medium cursor-not-allowed">
+                                                            <Github className="w-4 h-4" />
+                                                            Private
+                                                        </div>
+                                                    )}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+                    )}
+
+                    <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-b from-green-400 to-green-600">
+                        <div className="absolute bottom-0 left-0 right-0 h-8 bg-green-700 opacity-50"></div>
+                        {[...Array(20)].map((_, i) => (
+                            <div
+                                key={i}
+                                className="absolute bottom-0 w-1 bg-green-600 rounded-t-full"
+                                style={{
+                                    left: `${i * 5}%`,
+                                    height: `${Math.random() * 20 + 10}px`,
+                                    opacity: 0.7
+                                }}
+                            />
+                        ))}
+                    </div>
+
+                    <style>{`
+                        @keyframes wave {
+                            0%, 100% { transform: rotate(0deg); }
+                            25% { transform: rotate(-15deg); }
+                            75% { transform: rotate(15deg); }
+                        }
+                        
+                        @keyframes float {
+                            0%, 100% { transform: translateY(0px); }
+                            50% { transform: translateY(-20px); }
+                        }
+                        
+                        @keyframes float-delayed {
+                            0%, 100% { transform: translateY(0px); }
+                            50% { transform: translateY(-15px); }
+                        }
+
+                        @keyframes fade-in {
+                            from { opacity: 0; transform: translateY(-20px); }
+                            to { opacity: 1; transform: translateY(0); }
+                        }
+                        
+                        .animate-wave {
+                            animation: wave 0.6s ease-in-out infinite;
+                            transform-origin: center bottom;
+                        }
+                        
+                        .animate-float {
+                            animation: float 4s ease-in-out infinite;
+                        }
+                        
+                        .animate-float-delayed {
+                            animation: float-delayed 5s ease-in-out infinite;
+                        }
+
+                        .animate-fade-in {
+                            animation: fade-in 1s ease-out;
+                        }
+                    `}</style>
+                </div>
+            );
+        }
+
+        ReactDOM.render(<PortfolioLanding />, document.getElementById('root'));
+    </script>
+</body>
+</html>
